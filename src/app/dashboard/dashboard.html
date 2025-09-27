@@ -1,0 +1,21 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <section class="create card">
+    <h3>Crear publicación</h3>
+    <input [(ngModel)]="title" placeholder="Título" />
+    <textarea [(ngModel)]="body" rows="4" placeholder="Contenido..."></textarea>
+    <button (click)="create()">Publicar</button>
+  </section>
+
+  <section class="posts">
+    <div *ngFor="let p of posts" class="post card">
+      <h4 (click)="open(p)">{{ p.title }}</h4>
+      <p>{{ p.body | slice:0:140 }}{{ p.body.length > 140 ? '...' : '' }}</p>
+      <div class="meta">
+        <small>{{ p.authorName }} • {{ formatDate(p.createdAt) }}</small>
+        <button (click)="deletePost(p.id)">Eliminar</button>
+      </div>
+    </div>
+  </section>
+</div>
